@@ -27,3 +27,4 @@
 | 2026-12-07 | seo-content | Qatar CV format guide (2026), published in build, not deployed | campaigns/content/qatar-cv-format.md |
 | 2026-12-07 | seo-content | Cost article 'How Much Does CV Writing Cost in Kuwait? (2027 Prices)' + 2027 content plan | campaigns/content/cv-writing-cost-kuwait.md |
 | 2026-12-07 | programmatic-seo | Saudi CV format guide (country spoke 2 of 3), built, not deployed | campaigns/content/saudi-cv-format.md |
+| 2026-12-08 | landing-page | LinkedIn Workshop landing page /linkedin-workshop (10 / 15 KWD, WhatsApp CTAs), built, not deployed | campaigns/linkedin-workshop/ |

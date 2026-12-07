@@ -407,7 +407,7 @@ function buildCrawlerFallback({ title, description, urlPath, indexablePaths, alt
     // Targeted links that were missing from every crawler-readable page (site audit 2026-11-17:
     // the Kuwait industry pages and the LinkedIn headline guide had 0-1 internal links).
     const targeted = [];
-    if (urlPath.endsWith('/services/linkedin-makeover')) targeted.push({ href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' });
+    if (urlPath.endsWith('/services/linkedin-makeover')) targeted.push({ href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }, { href: '/linkedin-workshop', label: '3-hour live LinkedIn workshop' });
     if (region === 'qatar') targeted.push({ href: '/blog/qatar-cv-format-guide', label: 'Qatar CV format guide (2026)' });
     if (region === 'saudi') targeted.push({ href: '/blog/saudi-cv-format-guide', label: 'Saudi CV format guide (2026)' });
     if (urlPath === '/kuwait/pricing' || urlPath === '/kuwait') targeted.push({ href: '/blog/cv-writing-cost-kuwait', label: 'How much does CV writing cost in Kuwait? (2027)' });
@@ -888,6 +888,38 @@ async function main() {
             'Free Kuwait CV templates in Word, with a filled PDF example for each: general, fresher, nurse and driver. ATS-friendly single-column layout, no sign-up.',
             null,
             blogHubLinks
+        );
+        addSitemapEntry({ loc: `${SITE_URL}${url}`, changefreq: 'monthly', priority: '0.8' });
+    }
+
+    // Landing page: 3-hour live LinkedIn workshop on Zoom (campaigns/linkedin-workshop).
+    {
+        const url = '/linkedin-workshop';
+        urls.push(url);
+        generateIndexablePage(
+            url,
+            'LinkedIn Workshop: 3 Hours Live on Zoom',
+            'A 3-hour live LinkedIn workshop on Zoom: fix your headline, About and keywords so recruiters find you. 10 KWD, or 15 KWD with your profile written for you.',
+            null,
+            [{ href: '/kuwait/services/linkedin-makeover', label: 'LinkedIn profile writing in Kuwait' }, { href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }],
+            {
+                bodyHtml: [
+                    '<p>A 3-hour live workshop on Zoom where you fix your LinkedIn profile with us, step by step. Add 5 KWD and we write your headline and About section for you.</p>',
+                    '<h2>What we cover in 3 hours</h2>',
+                    '<ul><li><strong>Hour 1, get found:</strong> how recruiter search works, your headline, the keywords for your target job, Open to Work settings.</li>',
+                    '<li><strong>Hour 2, build it live:</strong> photo and banner, an About section in your own words, experience written as results, skills and Featured.</li>',
+                    '<li><strong>Hour 3, get replies:</strong> connecting with recruiters in Kuwait and the GCC, messages that get answered, using LinkedIn Jobs well, live profile reviews and Q&amp;A.</li></ul>',
+                    '<h2>Choose your seat</h2>',
+                    '<ul><li><strong>Workshop: 10 KWD.</strong> 3-hour live workshop on Zoom, work on your own profile during the session, live Q&amp;A, checklist and message templates.</li>',
+                    '<li><strong>Workshop + Profile: 15 KWD.</strong> Everything in the workshop, plus we write your headline and About section for your target job, keyword optimization and 1 revision round.</li></ul>',
+                    '<p>Book on WhatsApp first. We confirm the date, time and payment before you pay anything.</p>',
+                ].join(''),
+                faqs: [
+                    { question: 'Where does the LinkedIn workshop happen?', answer: 'Live on Zoom. Join from a laptop if you can: it is easier to edit your profile while we go through it.' },
+                    { question: "What's the difference between 10 KWD and 15 KWD?", answer: 'Both include the full 3-hour workshop. For 15 KWD a writer also rewrites your headline and About section for your target job.' },
+                    { question: 'Do you guarantee a job?', answer: 'No. We make your profile easy for recruiters to find and understand; nobody honest can promise a job.' },
+                ],
+            }
         );
         addSitemapEntry({ loc: `${SITE_URL}${url}`, changefreq: 'monthly', priority: '0.8' });
     }

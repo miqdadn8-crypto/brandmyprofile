@@ -49,6 +49,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const BlogHub = lazy(() => import("./pages/BlogHub"));
 const GccCvChecklist = lazy(() => import("./pages/GccCvChecklist"));
 const KuwaitCvTemplate = lazy(() => import("./pages/KuwaitCvTemplate"));
+const LinkedInWorkshop = lazy(() => import("./pages/LinkedInWorkshop"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 
@@ -123,6 +124,8 @@ const App = () => (
                       instead of being auto-accepted. */}
                   <Route path="/resources/gcc-cv-checklist" element={<GccCvChecklist />} />
                   <Route path="/resources/kuwait-cv-template" element={<KuwaitCvTemplate />} />
+                  {/* Landing page: 3-hour live LinkedIn workshop (campaigns/linkedin-workshop). */}
+                  <Route path="/linkedin-workshop" element={<LinkedInWorkshop />} />
 
                   {/* Unit 9: global legal utility pages - Footer.tsx has linked to these on
                       every page since it was written, but the routes never existed (a real
