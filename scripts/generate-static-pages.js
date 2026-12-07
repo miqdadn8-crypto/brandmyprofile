@@ -486,9 +486,18 @@ function generatePage(urlPath, title, description, image, options = {}) {
     replaceOg('og:image', image || DEFAULT_OG_IMAGE);
     replaceOg('og:url', canonicalUrl);
 
-    replaceOg('twitter:title', safeContent(title));
-    replaceOg('twitter:description', safeContent(description));
-    replaceOg('twitter:image', image || DEFAULT_OG_IMAGE);
+    // Twitter/X reads its tags from name=, not property= (SEOmator audit 2026-11-20).
+    const replaceMetaName = (name, content) => {
+        const regex = new RegExp(`<meta (?:name|property)="${name}" content="[^"]*"\\s*\\/?>`, 'g');
+        const tag = `<meta name="${name}" content="${content}" />`;
+        if (regex.test(html)) html = html.replace(regex, tag);
+        else html = html.replace('</head>', `    ${tag}
+</head>`);
+    };
+    replaceMetaName('twitter:card', 'summary_large_image');
+    replaceMetaName('twitter:title', safeContent(title));
+    replaceMetaName('twitter:description', safeContent(description));
+    replaceMetaName('twitter:image', image || DEFAULT_OG_IMAGE);
     // Note: twitter:url is not standard but harmless, standard is og:url or just canonical
 
     // Canonical link - mirrors src/components/SEO.tsx's canonical logic (one
@@ -956,7 +965,8 @@ async function main() {
     // replaces dist/index.html; every other page is built from the app shell captured above.
     {
         const title = 'BrandMyProfile | CV & Resume Writing for GCC & India Jobs';
-        const description = 'BrandMyProfile writes human, ATS-friendly CVs and LinkedIn profiles for professionals in Kuwait, UAE, Saudi Arabia, Qatar, Bahrain, Oman and India. Free CV review.';
+        // Kept under ~125 characters so Google doesn't cut it off (SEOmator, 2026-11-20).
+        const description = 'Human-written, ATS-friendly CVs and LinkedIn profiles for jobs in Kuwait, the GCC and India. Free CV review on WhatsApp.';
         const regionLinks = [...REGION_CODES, ...LIMITED_FOOTPRINT_REGIONS].map((region) => ({ href: `/${region}`, label: `CV writing services in ${region === 'uae' ? 'the UAE' : REGION_NAMES[region]}` }));
         const sections = [
             ...(brandFaq ? [{ heading: brandFaq.question, text: brandFaq.answer }] : []),

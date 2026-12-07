@@ -189,6 +189,13 @@
       "skillPath": "skills/reviews/SKILL.md",
       "computedHash": "5e80b01aadba863c544b60d1a2cebd89fe9b351071a643344601f3ebf966252f"
     },
+    "seo-audit": {
+      "source": "seo-skills/seo-audit-skill",
+      "commit": "f43ba12d65898cea8f043ec2d87fc413c4ca9e0c",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e98aafebadf39105865b0a1a05028b2a86c484151d899f418dbb70d67d78509f"
+    },
     "seo-content": {
       "source": "boringmarketer/boring-marketing-skills",
       "commit": "7c6678c857fe514f79396ea607aa2a56ea82e676",
