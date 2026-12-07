@@ -22,7 +22,8 @@ brand:
 
 files:
   - {path: brand/voice-profile.md, depth: lite, updated: 2026-11-17}
-  - {path: brand/audience.md, depth: lite, updated: 2026-11-17}
+  - {path: brand/audience.md, depth: deep, updated: 2026-11-20}
+  - {path: brand/voc.md, depth: deep, updated: 2026-11-20}
   - {path: brand/positioning.md, depth: lite, updated: 2026-11-17}
   - {path: brand/competitors.md, depth: lite, updated: 2026-11-17}
   - {path: brand/stack.md, updated: 2026-11-17}

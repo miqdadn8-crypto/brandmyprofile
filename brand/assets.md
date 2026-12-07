@@ -20,3 +20,5 @@
 | 2026-11-19 | local-seo-plan | 90-day plan: fix-first GBP category/address/area; 13-page list; profile checklist; dated calendar | campaigns/local-seo/plan.md |
 | 2026-11-19 | ai-search | Quick position check: site absent from 6 of 6 queries incl. own brand name | campaigns/ai-search/notes-2026-11-19-quickcheck.md |
 | 2026-11-19 | performance | Search Console baseline (Aug–Nov): money-query positions, sample job listing traffic, CTR fix | campaigns/search-console/baseline-2026-11-16.md |
+| 2026-11-20 | audience-research | audience.md (segments, objections, surprises) from 56 real quotes | brand/audience.md |
+| 2026-11-20 | audience-research | voc.md verbatim language bank | brand/voc.md |
