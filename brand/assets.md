@@ -26,4 +26,4 @@
 | 2026-12-07 | programmatic-seo | Country CV format pattern: RESHAPE → 3 sourced country guides (Qatar first), fix Bahrain/Oman duplicates | campaigns/pseo-country-cv/validation.md |
 | 2026-12-07 | seo-content | Qatar CV format guide (2026), published in build, not deployed | campaigns/content/qatar-cv-format.md |
 | 2026-12-07 | seo-content | Cost article 'How Much Does CV Writing Cost in Kuwait? (2027 Prices)' + 2027 content plan | campaigns/content/cv-writing-cost-kuwait.md |
-| 2026-12-07 | Comparison page: Labeeb alternative in Kuwait (/blog/labeeb-alternative-kuwait) | seo-content | campaigns/content/labeeb-alternative-kuwait.md | draft (committed, not deployed); Labeeb facts from labeeb.ae, re-check quarterly |
+| 2026-12-07 | seo-content | Comparison page: Labeeb alternative in Kuwait (committed, not deployed; re-check Labeeb facts quarterly) | campaigns/content/labeeb-alternative-kuwait.md |
