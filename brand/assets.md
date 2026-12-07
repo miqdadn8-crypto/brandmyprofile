@@ -25,3 +25,4 @@
 | 2026-12-07 | seo-audit | SEOmator live crawl (30 pages): 96/A; baseline before deploy | campaigns/seomator/report-2026-12-07.md |
 | 2026-12-07 | programmatic-seo | Country CV format pattern: RESHAPE → 3 sourced country guides (Qatar first), fix Bahrain/Oman duplicates | campaigns/pseo-country-cv/validation.md |
 | 2026-12-07 | seo-content | Qatar CV format guide (2026), published in build, not deployed | campaigns/content/qatar-cv-format.md |
+| 2026-12-07 | seo-content | Cost article 'How Much Does CV Writing Cost in Kuwait? (2027 Prices)' + 2027 content plan | campaigns/content/cv-writing-cost-kuwait.md |
