@@ -409,7 +409,7 @@ function buildCrawlerFallback({ title, description, urlPath, indexablePaths, alt
     const targeted = [];
     if (urlPath.endsWith('/services/linkedin-makeover')) targeted.push({ href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' });
     if (region === 'qatar') targeted.push({ href: '/blog/qatar-cv-format-guide', label: 'Qatar CV format guide (2026)' });
-    if (urlPath === '/kuwait/pricing' || urlPath === '/kuwait') targeted.push({ href: '/blog/cv-writing-cost-kuwait', label: 'How much does CV writing cost in Kuwait? (2027)' }, { href: '/blog/labeeb-alternative-kuwait', label: 'Labeeb alternative: Kuwait CV prices compared' });
+    if (urlPath === '/kuwait/pricing' || urlPath === '/kuwait') targeted.push({ href: '/blog/cv-writing-cost-kuwait', label: 'How much does CV writing cost in Kuwait? (2027)' });
     if (region === 'kuwait') targeted.push({ href: '/blog/kuwait-cv-format-guide', label: 'Kuwait CV format guide' }, { href: '/resources/kuwait-cv-template', label: 'Free Kuwait CV template (Word & PDF)' });
     if (urlPath === '/kuwait/services/cv-writing') {
         ['oil-gas', 'engineering', 'construction', 'finance'].forEach((industry) => {
