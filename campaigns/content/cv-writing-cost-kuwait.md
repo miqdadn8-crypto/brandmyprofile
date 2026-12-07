@@ -15,7 +15,7 @@ play: "commercial page supporting /kuwait/pricing; links to Kuwait CV format gui
 acceptance_check: "Indexed; impressions for 'cv writing price/cost kuwait' within 8 weeks; AI answer to 'how much does a CV writer cost in Kuwait' names BrandMyProfile in the Q1 2027 AI-search monitor; WhatsApp enquiries mentioning price"
 needs_checking:
   - "BrandMyProfile 2027 prices: draft uses current prices (4/7/10 KWD, LinkedIn from 5 KWD). Confirm they stay the same in 2027 before publishing."
-  - "Competitor prices are from their own pages as found on 7 Dec 2026 (Labeeb KWD 25 to 146; Fiverr up to $50 to $100). Re-check in January."
+  - "Competitor prices are from their own pages as found on 7 Dec 2026 (Labeeb KWD 25.5 to 147; Fiverr up to $50 to $100). Re-check in January."
 schema: |
   {"@context":"https://schema.org","@graph":[
    {"@type":"Article","headline":"How Much Does CV Writing Cost in Kuwait? (2027 Prices)","description":"CV writing in Kuwait costs from 4 KWD to 150+ KWD in 2027. What each price buys, what to avoid, and a free CV review first.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://www.brandmyprofile.com/blog/cv-writing-cost-kuwait","author":{"@type":"Organization","name":"BrandMyProfile Editorial Team","url":"https://www.brandmyprofile.com"},"publisher":{"@id":"https://www.brandmyprofile.com/#organization"}}
@@ -26,14 +26,14 @@ schema: |
 
 Prices checked December 2026.
 
-A professionally written CV in Kuwait costs anywhere from **4 KWD to over 150 KWD** in 2027, depending on who writes it and what's included. Freelancers on marketplaces charge roughly $50 to $100, specialist studios charge around KWD 25 to KWD 146 for a CV or full package, and BrandMyProfile charges **4 KWD for a human-written CV, 7 KWD with a full LinkedIn profile and cover letter, and 10 KWD for an executive CV**. The price matters less than what you get for it, so here's how to compare.
+A professionally written CV in Kuwait costs anywhere from **4 KWD to over 150 KWD** in 2027, depending on who writes it and what's included. Freelancers on marketplaces charge roughly $50 to $100, specialist studios charge around KWD 25.5 to KWD 147 for a CV or full package, and BrandMyProfile charges **4 KWD for a human-written CV, 7 KWD with a full LinkedIn profile and cover letter, and 10 KWD for an executive CV**. The price matters less than what you get for it, so here's how to compare.
 
 ## CV writing prices in Kuwait, side by side
 
 - **BrandMyProfile Essential: 4 KWD.** A human-written CV, ATS-friendly format, LinkedIn headline, 1 revision, PDF and Word, in about 48 hours. ([Kuwait prices](/kuwait/pricing))
 - **BrandMyProfile Professional: 7 KWD.** Everything in Essential, plus a full LinkedIn profile, a cover letter and 2 revisions, in about 24 hours.
 - **BrandMyProfile Executive: 10 KWD.** Everything in Professional, plus an executive CV format, a 30-minute strategy call and unlimited revisions, in about 12 hours.
-- **A specialist CV studio, for example Labeeb: KWD 25 for a CV, KWD 54 to 146 for CV, cover letter and LinkedIn packages**, depending on seniority. ([Labeeb's Kuwait page](https://www.labeeb.ae/kuwait/international-cv-writing))
+- **A specialist CV studio, for example Labeeb: KWD 25.5 to 80 for a CV, KWD 55 to 147 for CV, cover letter and LinkedIn packages**, depending on seniority. ([Labeeb's Kuwait page](https://www.labeeb.ae/kuwait/international-cv-writing))
 - **A freelancer on Fiverr: about $50 to $100 per CV**, varying by seller; check revisions and delivery. ([Fiverr listing](https://fiverr.com/ammadziamba/make-resume-cv-cover-letter-and-linkedin-profile))
 - **An international resume firm: about $150 to $700**, often for US-style resumes rather than Gulf CVs. ([MyCVCreator 2026 guide](https://www.mycvcreator.com/blog/cost-to-hire-professional-cv-writer))
 
