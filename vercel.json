@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:region(kuwait|uae|saudi|qatar|india)/services/master",
+      "destination": "/:region/services/masterclass",
+      "permanent": true
+    },
+    {
       "source": "/blog/ats-friendly-cv-tips-2025",
       "destination": "/blog/how-ats-reads-your-cv",
       "permanent": true
