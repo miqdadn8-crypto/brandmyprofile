@@ -80,3 +80,6 @@ To get a real scorecard, export these and share them (they stay in this workspac
 - A2P 10DLC registration is a US texting rule and doesn't apply to replies from your Kuwait WhatsApp number. WhatsApp Business app automations (greeting, away, quick replies, labels) are built-in and free.
 - The 15-minute limits are this plan's defaults for web and chat leads. Change them to what your team can actually keep, and promise customers only what you keep.
 - To confirm: your real hours, the names to put in the table, how many people answer WhatsApp, and whether the "2-3 business days" text appears on any live page.
+
+### Related
+- LinkedIn Workshop bookings have their own plan: `campaigns/linkedin-workshop/speed-to-lead.md` (2026-12-08).
