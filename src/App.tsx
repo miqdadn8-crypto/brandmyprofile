@@ -43,10 +43,7 @@ const SuccessStories = lazy(() => import("./pages/SuccessStories"));
 const Schedule = lazy(() => import("./pages/Schedule"));
 const Jobs = lazy(() => import("./pages/Jobs"));
 const JobDetail = lazy(() => import("./pages/JobDetail"));
-const Blog = lazy(() => import("./pages/Blog"));
 const FreeCvReview = lazy(() => import("./pages/FreeCvReview"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const BlogHub = lazy(() => import("./pages/BlogHub"));
 const GccCvChecklist = lazy(() => import("./pages/GccCvChecklist"));
 const KuwaitCvTemplate = lazy(() => import("./pages/KuwaitCvTemplate"));
 const LinkedInWorkshop = lazy(() => import("./pages/LinkedInWorkshop"));
@@ -105,18 +102,8 @@ const App = () => (
                   {/* Legacy Job Route Support: /jobs/uae/123 -> /uae/jobs/123 */}
                   <Route path="/jobs/:region/:id" element={<JobRedirect />} />
 
-                  {/* Global Content (No Region) */}
-                  <Route path="/blog" element={<Blog />} />
-                  {/* Unit 6: explicit whitelist of real content hubs, registered before the
-                      generic article route below so these 5 exact slugs never fall through
-                      to the article lookup. Any other /blog/:slug value is a real article
-                      or a genuine 404 - see BlogPost.tsx / useBlogData.ts. */}
-                  <Route path="/blog/cv-writing" element={<BlogHub hubSlug="cv-writing" />} />
-                  <Route path="/blog/ats" element={<BlogHub hubSlug="ats" />} />
-                  <Route path="/blog/gcc-careers" element={<BlogHub hubSlug="gcc-careers" />} />
-                  <Route path="/blog/career-guidance" element={<BlogHub hubSlug="career-guidance" />} />
-                  <Route path="/blog/india-gcc" element={<BlogHub hubSlug="india-gcc" />} />
-                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  {/* Career guides are static pages built by tools/build-blog.ts (/guides and
+                      /<slug>); vercel.json 301-redirects the old /blog URLs to them. */}
 
                   {/* Unit 8: single flagship linkable asset. Deliberately NOT a
                       /resources/:slug wildcard - only this one exact path is a real page,

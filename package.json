@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-static-pages.js",
+    "build": "vite build && node scripts/generate-static-pages.js && tsx tools/build-blog.ts",
+    "build:blog": "tsx tools/build-blog.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

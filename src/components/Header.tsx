@@ -16,8 +16,9 @@ import RegionFlag from "@/components/RegionFlag";
 import { cn } from "@/lib/utils";
 import { useLeadModal } from "@/components/lead/LeadModalContext";
 
-// `/blog` is a global (region-less) route by design - see src/App.tsx - and must never
-// be prefixed with a region segment. Every other link here targets a region-scoped page.
+// `/guides` and the guides are static pages built by tools/build-blog.ts, outside the React
+// app: links to them are region-less and load the page in full (reloadDocument). Every other
+// link here targets a region-scoped page.
 // `limitedRegionSafe` marks links that exist for every region, including Bahrain/Oman's
 // minimal footprint (Unit 3A) - everything else is hidden there via visibleNavLinks below.
 const navLinks = [
@@ -25,9 +26,9 @@ const navLinks = [
   { to: "/jobs", label: "Jobs" },
 ];
 
-// Both are region-less routes (see src/App.tsx). Bahrain/Oman only get the blog, as a plain link.
+// Both are region-less. Bahrain/Oman only get the guides, as a plain link.
 const resourceLinks = [
-  { to: "/blog", label: "All Articles" },
+  { to: "/guides", label: "Career Guides" },
   { to: "/resources/gcc-cv-checklist", label: "GCC CV Checklist" },
 ];
 
@@ -107,6 +108,7 @@ function MobileNavRow({
   return (
     <Link
       to={target}
+      reloadDocument={target === "/guides"}
       onClick={onNavigate}
       aria-current={isActive ? "page" : undefined}
       className={cn(
@@ -169,13 +171,13 @@ export default function Header() {
   const mobileExplore: MobileNavItem[] = [
     { to: "", label: "Home" },
     ...(isLimitedFootprint ? [] : [{ to: "/pricing", label: "Pricing" }, { to: "/jobs", label: "Jobs" }]),
-    { to: "/blog", label: "Blog", global: true },
+    { to: "/guides", label: "Guides", global: true },
     ...(isLimitedFootprint ? [] : [{ to: "/success-stories", label: "Success Stories" }, { to: "/about", label: "About" }]),
     { to: "/contact", label: "Contact" },
   ];
 
   const isServicesPath = location.pathname.startsWith(`/${selectedRegion.code}/services/`);
-  const isResourcesPath = location.pathname.startsWith("/blog") || location.pathname.startsWith("/resources/");
+  const isResourcesPath = location.pathname.startsWith("/resources/");
   const isAboutPath = aboutLinks.some((link) => location.pathname === regionPath(link.to));
 
   useEffect(() => {
@@ -375,12 +377,8 @@ export default function Header() {
             })}
 
             {isLimitedFootprint ? (
-              <Link
-                to="/blog"
-                aria-current={location.pathname === "/blog" ? "page" : undefined}
-                className={navItemClass(location.pathname === "/blog")}
-              >
-                Blog
+              <Link to="/guides" reloadDocument className={navItemClass(false)}>
+                Guides
               </Link>
             ) : (
               <DropdownMenu>
@@ -390,7 +388,7 @@ export default function Header() {
                 <DropdownMenuContent>
                   {resourceLinks.map((link) => (
                     <DropdownMenuItem key={link.to} asChild>
-                      <Link to={link.to}>{link.label}</Link>
+                      <Link to={link.to} reloadDocument={link.to === "/guides"}>{link.label}</Link>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>

@@ -1,0 +1,348 @@
+{
+  "groups": [
+    {
+      "slug": "cv-writing",
+      "title": "CV Writing Guides",
+      "description": "Practical CV writing guidance covering structure, achievement writing, ATS considerations and regional adaptation, plus links to our CV writing services."
+    },
+    {
+      "slug": "ats",
+      "title": "ATS CV Guides",
+      "description": "Guides on how applicant tracking systems read CVs, formatting principles, keyword alignment and common ATS myths, plus links to our ATS CV service."
+    },
+    {
+      "slug": "gcc-careers",
+      "title": "GCC Careers Guides",
+      "description": "Guides on GCC CV format, country differences, job-search positioning, interview preparation and scam awareness for Gulf job applications."
+    },
+    {
+      "slug": "career-guidance",
+      "title": "Career Guidance",
+      "description": "Practical guidance on career transitions, interview preparation, target-role planning and action plans, plus links to our Career Guidance service."
+    },
+    {
+      "slug": "india-gcc",
+      "title": "India to GCC Careers",
+      "description": "Informational guides for Indian professionals researching GCC careers, covering CV positioning, industry paths, ATS and interview preparation."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "saudi-cv-format-guide",
+      "group": "cv-writing",
+      "title": "Saudi CV Format (2026): English Template and Rules",
+      "description": "There's no official CV format for Saudi Arabia: a two-page English CV, results first, Iqama number left off. Plus Saudization rules and a free template.",
+      "tags": [
+        "cv format",
+        "saudi arabia",
+        "cv template",
+        "saudization"
+      ]
+    },
+    {
+      "slug": "cv-writing-cost-kuwait",
+      "group": "cv-writing",
+      "title": "CV Writing Cost in Kuwait: 2027 Prices Compared",
+      "description": "CV writing in Kuwait costs 4 KWD to over 150 KWD in 2027. See what freelancers, studios and BrandMyProfile charge, and what each price includes.",
+      "tags": [
+        "cv writing cost",
+        "kuwait",
+        "cv writing service",
+        "prices"
+      ]
+    },
+    {
+      "slug": "qatar-cv-format-guide",
+      "group": "cv-writing",
+      "title": "Qatar CV Format (2026): Layout, Template and Tips",
+      "description": "There's no official Qatar CV format: use a two-page English CV in PDF, results first, QID left off. Plus Qatarization, DHP licensing and a free template.",
+      "tags": [
+        "cv format",
+        "qatar",
+        "cv template",
+        "qatarization"
+      ]
+    },
+    {
+      "slug": "kuwait-cv-format-freshers",
+      "group": "cv-writing",
+      "title": "CV Format for Freshers in Kuwait: One-Page Template",
+      "description": "The best CV format for freshers in Kuwait is one page: education first, then internships and projects written as results, then skills. Free Word template.",
+      "tags": [
+        "cv format",
+        "kuwait",
+        "freshers",
+        "cv template"
+      ]
+    },
+    {
+      "slug": "kuwait-cv-format-guide",
+      "group": "cv-writing",
+      "title": "Kuwait CV Format (2026): Free Word Template and Examples",
+      "description": "There's no official Kuwait CV format: use a reverse-chronological English CV, two pages or fewer, Civil ID left off. Free Word template and tips by role.",
+      "tags": [
+        "cv format",
+        "kuwait",
+        "cv template",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-oman",
+      "group": "cv-writing",
+      "title": "Best CV & Resume Writing Service in Oman (2026 Guide)",
+      "description": "The best CV or resume writing service in Oman has a person write your CV for your target role, ATS-friendly, with clear prices. How to choose one.",
+      "tags": [
+        "cv writing service",
+        "oman",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-bahrain",
+      "group": "cv-writing",
+      "title": "Best CV & Resume Writing Service in Bahrain (2026 Guide)",
+      "description": "The best CV or resume writing service in Bahrain has a person write your CV for your target role, ATS-friendly, with clear prices. How to choose one.",
+      "tags": [
+        "cv writing service",
+        "bahrain",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-qatar",
+      "group": "cv-writing",
+      "title": "Best CV & Resume Writing Service in Qatar (2026 Guide)",
+      "description": "The best CV or resume writing service in Qatar has a person write your CV for your target role, ATS-friendly, with prices upfront. How to choose one.",
+      "tags": [
+        "cv writing service",
+        "qatar",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-saudi",
+      "group": "cv-writing",
+      "title": "Best CV & Resume Writing Service in Saudi Arabia (2026)",
+      "description": "The best CV or resume writing service in Saudi Arabia has a person write your CV for your target role, ATS-friendly, with prices upfront. How to choose.",
+      "tags": [
+        "cv writing service",
+        "saudi arabia",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-uae",
+      "group": "cv-writing",
+      "title": "Best CV Writing Services in Dubai & the UAE (2026 Guide)",
+      "description": "The best CV writing services in Dubai and the UAE have a person write your CV for your target role, ATS-friendly, with prices upfront. How to choose.",
+      "tags": [
+        "cv writing service",
+        "uae",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "best-cv-writing-service-kuwait",
+      "group": "cv-writing",
+      "title": "Best CV & Resume Writing Service in Kuwait (2026 Guide)",
+      "description": "The best CV or resume writing service in Kuwait has a person write your CV for your target role, ATS-friendly, with prices upfront. How to choose one.",
+      "tags": [
+        "cv writing service",
+        "kuwait",
+        "resume writing",
+        "ats cv"
+      ]
+    },
+    {
+      "slug": "cover-letter-gcc-jobs",
+      "group": "cv-writing",
+      "title": "Cover Letter for a Job in the GCC: Format, Example and Tips",
+      "description": "A cover letter for a job in the GCC introduces you, says why you want the role and backs your CV with one or two results. Format, example and tone tips.",
+      "tags": [
+        "cover letter",
+        "gcc jobs",
+        "job applications"
+      ]
+    },
+    {
+      "slug": "gcc-interview-preparation",
+      "group": "career-guidance",
+      "title": "Common Interview Questions and Tips for GCC Job Interviews",
+      "description": "To prepare for a GCC interview, research the role, practise examples with results, and get ready for common behavioural, technical and salary questions.",
+      "tags": [
+        "interview questions",
+        "interview tips",
+        "gcc jobs"
+      ]
+    },
+    {
+      "slug": "oil-gas-cv-gcc-guide",
+      "group": "cv-writing",
+      "title": "Oil and Gas CV for GCC Jobs: What to Include, With Example",
+      "description": "A strong oil and gas CV names your area, the equipment you've worked on, your HSE duties and measurable results. How to write one for GCC employers.",
+      "tags": [
+        "oil and gas",
+        "cv writing",
+        "gcc jobs",
+        "hse"
+      ]
+    },
+    {
+      "slug": "engineering-cv-kuwait-guide",
+      "group": "cv-writing",
+      "title": "Engineering CV for Kuwait: Format, Projects and Example",
+      "description": "An engineering CV for Kuwait should name your discipline (civil, mechanical or electrical), show project scale and your role, list tools and prove results.",
+      "tags": [
+        "engineering cv",
+        "kuwait",
+        "civil engineer",
+        "cv format"
+      ]
+    },
+    {
+      "slug": "linkedin-headline-gulf-jobs",
+      "group": "gcc-careers",
+      "title": "LinkedIn Headline Examples: Before and After for Gulf Jobs",
+      "description": "A good LinkedIn headline names your role, specialism and target market in words recruiters search. See before-and-after examples for Gulf jobs.",
+      "tags": [
+        "linkedin headline",
+        "linkedin",
+        "gulf jobs"
+      ]
+    },
+    {
+      "slug": "how-ats-reads-your-cv",
+      "group": "ats",
+      "title": "ATS CV Guide: How Applicant Tracking Systems Read Your CV",
+      "description": "An ATS CV uses simple, text-based formatting that applicant tracking systems can read. How ATS parses your CV, what it misses and how to check yours.",
+      "tags": [
+        "ats cv",
+        "applicant tracking system",
+        "cv format"
+      ]
+    },
+    {
+      "slug": "gcc-cv-mistakes",
+      "group": "cv-writing",
+      "title": "Common CV Mistakes GCC Recruiters Notice and How to Fix Them",
+      "description": "The CV mistakes that cost GCC applicants most: duty lists instead of results, vague targeting, extra personal data and weak keywords. How to fix each.",
+      "tags": [
+        "cv mistakes",
+        "gcc jobs",
+        "ats cv",
+        "cv writing"
+      ]
+    },
+    {
+      "slug": "europass-cv-guide-india",
+      "group": "india-gcc",
+      "title": "Europass CV Format: A Guide for Indian Job Seekers",
+      "description": "A Europass CV is the EU's standard CV format, with set sections for experience, education, languages and digital skills. When to use it from India.",
+      "tags": [
+        "europass cv",
+        "india",
+        "europe jobs",
+        "cv format"
+      ]
+    },
+    {
+      "slug": "india-to-gcc-jobs-guide",
+      "group": "india-gcc",
+      "title": "Gulf Jobs for Indians: Kuwait, UAE, Saudi and Qatar Guide",
+      "description": "To get a Gulf job from India, pick Kuwait, the UAE, Saudi Arabia or Qatar and a role, adapt your CV, apply credibly and never pay large upfront fees.",
+      "tags": [
+        "gulf jobs",
+        "india",
+        "gcc jobs",
+        "job search"
+      ]
+    },
+    {
+      "slug": "ats-cv-guide-kuwait",
+      "group": "ats",
+      "title": "ATS-Friendly CV for Kuwait Jobs: Format Rules and Checklist",
+      "description": "Many larger Kuwait employers use an ATS to sort CVs first. An ATS-friendly CV for Kuwait jobs is single-column and text-based, with standard headings.",
+      "tags": [
+        "ats cv",
+        "kuwait",
+        "cv format"
+      ]
+    },
+    {
+      "slug": "gcc-cv-format-guide",
+      "group": "cv-writing",
+      "title": "GCC CV Format: Layout, Length and What Gulf Employers Expect",
+      "description": "There's no official GCC CV format. Gulf employers expect a clear CV with results-based experience, skills and qualifications, sometimes with nationality.",
+      "tags": [
+        "cv format",
+        "gcc jobs",
+        "uae",
+        "saudi arabia",
+        "qatar",
+        "kuwait"
+      ]
+    },
+    {
+      "slug": "optimize-linkedin-profile-visibility",
+      "group": "career-guidance",
+      "title": "LinkedIn Profile Tips: How to Get Found by Gulf Recruiters",
+      "description": "To get your LinkedIn profile found by Gulf recruiters, write a specific headline and summary, use the keywords they search and complete every section.",
+      "tags": [
+        "linkedin profile",
+        "linkedin",
+        "gulf jobs",
+        "personal branding"
+      ]
+    },
+    {
+      "slug": "career-transition-gcc-job-market",
+      "group": "career-guidance",
+      "title": "Career Change to the GCC: How to Move to a Gulf Job",
+      "description": "A career change to the GCC means researching the market, salaries and visas, adapting your CV, networking on LinkedIn and planning your relocation early.",
+      "tags": [
+        "career change",
+        "gcc jobs",
+        "relocation"
+      ]
+    },
+    {
+      "slug": "personal-branding-job-search",
+      "group": "career-guidance",
+      "title": "Personal Branding for Your Job Search in the Gulf",
+      "description": "Personal branding is how you present yourself professionally and what others say about you. Build it with one clear strength and consistent profiles.",
+      "tags": [
+        "personal branding",
+        "linkedin",
+        "job search"
+      ]
+    },
+    {
+      "slug": "remote-work-skills-2025",
+      "group": "career-guidance",
+      "title": "Remote Work Skills Every Professional Needs",
+      "description": "The remote work skills employers look for: clear written communication, self-management, collaboration tools, security habits and a focus on results.",
+      "tags": [
+        "remote work",
+        "skills",
+        "hybrid work"
+      ]
+    },
+    {
+      "slug": "salary-negotiation-gcc-professionals",
+      "group": "gcc-careers",
+      "title": "How to Negotiate Salary in the GCC: Tips for Job Offers",
+      "description": "To negotiate salary in the GCC, research market rates, value the whole package including housing, wait for the right moment, and get the offer in writing.",
+      "tags": [
+        "salary negotiation",
+        "gcc jobs",
+        "job offers"
+      ]
+    }
+  ]
+}

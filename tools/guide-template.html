@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="{{canonical}}" />
+  <meta name="robots" content="index, follow" />
+  <meta name="generator" content="tools/build-blog.ts" />
+  <meta name="theme-color" content="#005266" />
+  <meta property="og:site_name" content="BrandMyProfile" />
+  <meta property="og:type" content="{{og_type}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:url" content="{{canonical}}" />
+  <meta property="og:image" content="{{image}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@brandmyprofile" />
+  <meta name="twitter:title" content="{{title}}" />
+  <meta name="twitter:description" content="{{description}}" />
+  <meta name="twitter:image" content="{{image}}" />
+  {{head}}
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/switzer-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">{{json_ld}}</script>
+  <style>
+    @font-face { font-family: "Sentient"; src: url("/fonts/sentient-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Switzer"; src: url("/fonts/switzer-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Switzer"; src: url("/fonts/switzer-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    :root {
+      --teal: hsl(192 100% 20%); --teal-hover: hsl(192 100% 16%); --pink: hsl(349 90% 46%); --pink-hover: hsl(349 90% 41%);
+      --paper: hsl(190 20% 98%); --ink: hsl(195 32% 8%); --muted: hsl(195 14% 36%); --line: hsl(192 16% 88%); --wash: hsl(192 45% 95%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.7 Switzer, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    a:hover { color: var(--teal-hover); }
+    .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+    .site-header { background: #fff; border-bottom: 1px solid var(--line); }
+    .site-header .wrap { max-width: 72rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 4rem; }
+    .brand { font: 700 1.25rem/1 Sentient, Georgia, serif; color: var(--ink); text-decoration: none; margin-right: auto; }
+    .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9375rem; font-weight: 600; }
+    .site-header nav a { color: var(--ink); text-decoration: none; padding: .5rem 0; }
+    .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--teal); }
+    main { padding: 2.5rem 0 4rem; }
+    .crumbs { font-size: .875rem; color: var(--muted); margin: 0 0 1rem; }
+    .crumbs a { color: var(--muted); }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+    h1 { font: 700 clamp(2rem, 1.4rem + 2.4vw, 2.75rem)/1.12 Sentient, Georgia, serif; margin: 0 0 1rem; }
+    h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; }
+    h3 { font-size: 1.1875rem; margin: 1.75rem 0 .5rem; }
+    .lede { font-size: 1.1875rem; color: var(--muted); margin: 0 0 .5rem; }
+    .meta { font-size: .875rem; color: var(--muted); margin: 0 0 .75rem; }
+    .tags { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: .375rem; }
+    .tags li { margin: 0; padding: .125rem .625rem; border-radius: 999px; background: var(--wash); color: var(--teal); font-size: .8125rem; font-weight: 600; }
+    .faq { margin: 3rem 0; padding: .5rem 1.5rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+    .faq > h2 { margin-top: 1rem; }
+    .faq-item { padding: 1rem 0; border-top: 1px solid var(--line); }
+    .faq-item h3 { margin: 0 0 .375rem; font-size: 1.0625rem; }
+    .faq-item p { margin: .375rem 0 0; color: var(--muted); }
+    article img { max-width: 100%; height: auto; border-radius: .75rem; }
+    figure { margin: 2rem 0; }
+    figcaption { font-size: .875rem; color: var(--muted); margin-top: .5rem; }
+    blockquote { margin: 1.5rem 0; padding: .25rem 1.25rem; border-left: 3px solid var(--teal); color: var(--muted); }
+    li { margin: .35rem 0; }
+    .cta { margin: 3rem 0 0; padding: 1.5rem; border-radius: 1rem; background: var(--wash); }
+    .cta h2 { margin-top: 0; }
+    .button { display: inline-block; margin: .5rem .75rem 0 0; padding: .7rem 1.2rem; border-radius: .625rem; background: var(--pink); color: #fff; font-weight: 600; text-decoration: none; }
+    .button:hover { background: var(--pink-hover); color: #fff; }
+    .button.secondary { background: var(--teal); }
+    .button.secondary:hover { background: var(--teal-hover); }
+    .related { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .group { margin: 2.5rem 0 0; }
+    .group > p { color: var(--muted); margin-top: 0; }
+    .cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .75rem; }
+    .cards li { margin: 0; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+    .cards a { font-weight: 600; }
+    .cards p { margin: .25rem 0 0; font-size: .9375rem; color: var(--muted); }
+    .site-footer { border-top: 1px solid var(--line); background: #fff; font-size: .875rem; color: var(--muted); }
+    .site-footer .wrap { max-width: 72rem; padding: 1.5rem 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .site-footer a { color: var(--muted); }
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">BrandMyProfile</a>
+      <nav aria-label="Main">
+        <a href="/kuwait/services/cv-writing">CV Writing</a>
+        <a href="/kuwait/services/linkedin-makeover">LinkedIn</a>
+        <a href="/kuwait/services/career-guidance">Career Coaching</a>
+        <a href="/kuwait/pricing">Pricing</a>
+        <a href="/guides"{{guides_current}}>Guides</a>
+        <a href="/kuwait/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+{{main}}
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; BrandMyProfile</span>
+      <a href="/guides">All guides</a>
+      <a href="/resources/gcc-cv-checklist">Free GCC CV checklist</a>
+      <a href="/resources/kuwait-cv-template">Free Kuwait CV template</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>

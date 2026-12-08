@@ -90,7 +90,7 @@ export default function SEO({
 
   // Region-scoped pages (e.g. /kuwait/pricing) have near-duplicate variants for every
   // other region. Build hreflang alternates by swapping the first path segment; skip
-  // entirely for non-region routes (e.g. /blog, /blog/:slug).
+  // entirely for non-region routes (e.g. /resources/*, /linkedin-workshop).
   const pathSegments = cleanPath.split('/');
   const isRegionPath = pathSegments.length > 1 && regions.some((r) => r.code === pathSegments[1]);
   const routeSuffix = pathSegments.length > 2 ? `/${pathSegments.slice(2).join('/')}` : '';

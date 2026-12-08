@@ -127,7 +127,7 @@ export default function KuwaitCvTemplate() {
             </ol>
             <p className="mt-6 text-base leading-7 text-muted-foreground">
               Not sure what Kuwait employers expect in each section? Read the{" "}
-              <a href="/blog/kuwait-cv-format-guide" className="font-semibold text-primary underline">Kuwait CV format guide</a>.
+              <a href="/kuwait-cv-format-guide" className="font-semibold text-primary underline">Kuwait CV format guide</a>.
             </p>
           </div>
         </section>

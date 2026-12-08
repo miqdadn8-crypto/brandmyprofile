@@ -594,7 +594,7 @@ export default function GCCCV() {
             <a href={`/${selectedRegion.code}/contact`} className="underline-offset-4 hover:underline">
               Contact
             </a>
-            <a href="/blog/gcc-careers" className="underline-offset-4 hover:underline">
+            <a href="/guides#gcc-careers" className="underline-offset-4 hover:underline">
               Helpful Guides: GCC Careers Hub
             </a>
           </div>

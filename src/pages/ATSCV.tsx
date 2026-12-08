@@ -582,7 +582,7 @@ export default function ATSCV() {
             <a href={`/${selectedRegion.code}/contact`} className="underline-offset-4 hover:underline">
               Contact
             </a>
-            <a href="/blog/ats" className="underline-offset-4 hover:underline">
+            <a href="/guides#ats" className="underline-offset-4 hover:underline">
               Helpful Guides: ATS CV Hub
             </a>
           </div>

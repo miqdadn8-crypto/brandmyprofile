@@ -115,8 +115,8 @@ export const industryContent: IndustryPageContent[] = [
     ],
     gccEmphasis: "standard",
     blogLinks: [
-      { label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" },
-      { label: "Oil & Gas CV Guide for GCC Jobs", path: "/blog/oil-gas-cv-gcc-guide" },
+      { label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" },
+      { label: "Oil & Gas CV Guide for GCC Jobs", path: "/oil-gas-cv-gcc-guide" },
     ],
   },
   {
@@ -180,9 +180,9 @@ export const industryContent: IndustryPageContent[] = [
     ],
     gccEmphasis: "standard",
     blogLinks: [
-      { label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" },
-      { label: "ATS CV Guide", path: "/blog/ats-cv-guide-kuwait" },
-      { label: "Engineering CV Guide for Kuwait", path: "/blog/engineering-cv-kuwait-guide" },
+      { label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" },
+      { label: "ATS CV Guide", path: "/ats-cv-guide-kuwait" },
+      { label: "Engineering CV Guide for Kuwait", path: "/engineering-cv-kuwait-guide" },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "uae",
@@ -307,7 +307,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "ATS CV Guide", path: "/blog/ats-cv-guide-kuwait" }],
+    blogLinks: [{ label: "ATS CV Guide", path: "/ats-cv-guide-kuwait" }],
   },
   {
     region: "saudi",
@@ -369,7 +369,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "saudi",
@@ -431,7 +431,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "qatar",
@@ -493,7 +493,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "india",
@@ -555,7 +555,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "strong",
-    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/blog/india-to-gcc-jobs-guide" }],
+    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/india-to-gcc-jobs-guide" }],
   },
   // ---- Unit 4B: second-wave industry pages ----
   {
@@ -618,7 +618,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "kuwait",
@@ -680,7 +680,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "uae",
@@ -742,7 +742,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "uae",
@@ -804,7 +804,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "saudi",
@@ -866,7 +866,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "saudi",
@@ -928,7 +928,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "ATS CV Guide", path: "/blog/ats-cv-guide-kuwait" }],
+    blogLinks: [{ label: "ATS CV Guide", path: "/ats-cv-guide-kuwait" }],
   },
   {
     region: "qatar",
@@ -990,7 +990,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "qatar",
@@ -1052,7 +1052,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "standard",
-    blogLinks: [{ label: "GCC CV Format Guide", path: "/blog/gcc-cv-format-guide" }],
+    blogLinks: [{ label: "GCC CV Format Guide", path: "/gcc-cv-format-guide" }],
   },
   {
     region: "india",
@@ -1114,7 +1114,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "strong",
-    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/blog/india-to-gcc-jobs-guide" }],
+    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/india-to-gcc-jobs-guide" }],
   },
   {
     region: "india",
@@ -1176,7 +1176,7 @@ export const industryContent: IndustryPageContent[] = [
       },
     ],
     gccEmphasis: "strong",
-    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/blog/india-to-gcc-jobs-guide" }],
+    blogLinks: [{ label: "India to GCC Jobs Guide", path: "/india-to-gcc-jobs-guide" }],
   },
 ];
 

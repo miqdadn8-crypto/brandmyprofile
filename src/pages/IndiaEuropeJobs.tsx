@@ -356,7 +356,7 @@ export default function IndiaEuropeJobs() {
                 Want a deeper walkthrough of what Europass is, when it's useful, and how it compares to a professional CV?
               </p>
               <a
-                href="/blog/europass-cv-guide-india"
+                href="/europass-cv-guide-india"
                 className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Read the Full Europass CV Guide for Indian Job Seekers
