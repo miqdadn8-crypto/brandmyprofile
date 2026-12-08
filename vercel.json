@@ -8,7 +8,27 @@
     },
     {
       "source": "/blog/ats-friendly-cv-tips-2025",
-      "destination": "/blog/how-ats-reads-your-cv",
+      "destination": "/how-ats-reads-your-cv",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:hub(cv-writing|ats|gcc-careers|career-guidance|india-gcc)",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/guides.html",
+      "destination": "/guides",
       "permanent": true
     },
     {
@@ -103,6 +123,10 @@
     {
       "source": "/:region(kuwait|uae|saudi|qatar|india)/jobs/:id",
       "destination": "/app-shell.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/:slug.html"
     }
   ],
   "headers": [

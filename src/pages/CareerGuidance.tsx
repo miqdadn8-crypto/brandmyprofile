@@ -664,10 +664,10 @@ export default function CareerGuidance() {
         <section className="border-y border-border bg-[hsl(var(--surface-warm))] py-8">
           <div className="section-container flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center text-sm font-semibold text-primary">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Helpful Guides:</span>
-            <a href="/blog/career-guidance" className="underline-offset-4 hover:underline">
+            <a href="/guides#career-guidance" className="underline-offset-4 hover:underline">
               Career Guidance Hub
             </a>
-            <a href="/blog/gcc-interview-preparation" className="underline-offset-4 hover:underline">
+            <a href="/gcc-interview-preparation" className="underline-offset-4 hover:underline">
               Interview Preparation for GCC Employers
             </a>
           </div>

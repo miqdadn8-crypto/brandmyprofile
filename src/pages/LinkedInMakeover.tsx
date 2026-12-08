@@ -599,10 +599,10 @@ export default function LinkedInMakeover() {
         <section className="border-y border-border bg-[hsl(var(--surface-warm))] py-8">
           <div className="section-container flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center text-sm font-semibold text-primary">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Helpful Guides:</span>
-            <a href="/blog/linkedin-headline-gulf-jobs" className="underline-offset-4 hover:underline">
+            <a href="/linkedin-headline-gulf-jobs" className="underline-offset-4 hover:underline">
               LinkedIn Headline Guide for Gulf Job Seekers
             </a>
-            <a href="/blog/optimize-linkedin-profile-visibility" className="underline-offset-4 hover:underline">
+            <a href="/optimize-linkedin-profile-visibility" className="underline-offset-4 hover:underline">
               How to Optimize Your LinkedIn Profile
             </a>
           </div>
@@ -629,7 +629,7 @@ export default function LinkedInMakeover() {
               <p className="mt-5 text-sm font-medium text-white/70">Human reviewed. Confidential. No obligation.</p>
               <p className="mt-3 text-sm text-white/80">
                 Writing it yourself first? Read our{" "}
-                <a href="/blog/linkedin-headline-gulf-jobs" className="font-semibold text-white underline underline-offset-4">LinkedIn headline guide for Gulf jobs</a>.
+                <a href="/linkedin-headline-gulf-jobs" className="font-semibold text-white underline underline-offset-4">LinkedIn headline guide for Gulf jobs</a>.
               </p>
             </div>
           </div>

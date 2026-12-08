@@ -535,7 +535,7 @@ export default function EuropassCV() {
             <a href={`/${selectedRegion.code}/contact`} className="underline-offset-4 hover:underline">
               Contact
             </a>
-            <a href="/blog/europass-cv-guide-india" className="underline-offset-4 hover:underline">
+            <a href="/europass-cv-guide-india" className="underline-offset-4 hover:underline">
               Europass CV Guide for Indian Job Seekers
             </a>
           </div>

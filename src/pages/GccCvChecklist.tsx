@@ -291,7 +291,7 @@ export default function GccCvChecklist() {
                   Print or Save as PDF
                 </Button>
                 <Button variant="outline" size="xl" className="w-full bg-white/70 px-6 text-base sm:w-auto" asChild>
-                  <a href="/blog/gcc-cv-format-guide">Read the GCC CV Format Guide</a>
+                  <a href="/gcc-cv-format-guide">Read the GCC CV Format Guide</a>
                 </Button>
               </div>
             </div>
@@ -490,10 +490,10 @@ export default function GccCvChecklist() {
             <div className="rounded-[1.5rem] border border-border bg-[hsl(var(--surface-teal-soft))] p-6 md:p-8 print:hidden">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Go Deeper</p>
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
-                <a href="/blog/gcc-cv-format-guide" className="underline-offset-4 hover:underline">
+                <a href="/gcc-cv-format-guide" className="underline-offset-4 hover:underline">
                   GCC CV Format Guide
                 </a>
-                <a href="/blog/ats" className="underline-offset-4 hover:underline">
+                <a href="/guides#ats" className="underline-offset-4 hover:underline">
                   ATS CV Guides
                 </a>
                 <a href={`/${selectedRegion.code}/services/gcc-cv`} className="underline-offset-4 hover:underline">

@@ -8,15 +8,10 @@ const __dirname = path.dirname(__filename);
 
 // Configuration
 const DIST_DIR = path.join(__dirname, '../dist');
-const PUBLIC_DIR = path.join(__dirname, '../public');
 const JOBS_PATH = path.join(__dirname, '../src/lib/data/jobs.json');
-// Points at the lightweight metadata index, not the per-article content files under
-// blogs/content/ (Unit 3D.1) - title/excerpt/date/coverImage are all this script needs
-// for static HTML/sitemap generation, so it never needs to load article bodies at all.
-const BLOGS_PATH = path.join(__dirname, '../src/lib/data/blogs/index.json');
-// The 5 approved content hubs (Unit 6) - the same file src/lib/data/blogHubs.ts imports
-// for its title/metaDescription, so the generator and the live app can never drift apart.
-const BLOG_HUBS_PATH = path.join(__dirname, '../src/lib/data/blogHubs.json');
+// The one list of career guides (tools/build-blog.ts builds the guide pages, /guides,
+// sitemap.xml, robots.txt and llms.txt from it). Read here only for crawler-fallback links.
+const GUIDES_PATH = path.join(__dirname, '../blog/guides.json');
 const SERVICES_PATH = path.join(__dirname, '../src/lib/data/services.json');
 // Shared SEO data - the exact same files src/lib/data/regionContent.ts and
 // src/config/pageSeo.ts import on the live/client side (see those files' comments).
@@ -325,58 +320,6 @@ function buildAlternates(urlPath, indexablePaths) {
 // so crawlers that never run JavaScript (GPTBot, PerplexityBot, ...) see a distinct H1,
 // summary and links on every URL. It is real HTML (not <noscript>, which many HTML-to-text
 // readers discard); React's createRoot().render() replaces it when the app mounts.
-// Renders the blog body format (see parseBlogBody in src/pages/BlogPost.tsx) to static HTML
-// for crawlers that never run JavaScript. The leading "# Title" line is skipped because the
-// fallback already renders the title as its H1.
-// Inline markdown for blog bodies: **bold** and [text](/path or https://url). Runs on
-// already-escaped text, so only these two patterns ever become HTML.
-function inlineMd(escaped) {
-    return escaped
-        .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]+)\)/g, (m, text, url) => `<a href="${url}">${text}</a>`)
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-}
-
-function blogBodyToHtml(body) {
-    const out = [];
-    let list = null;
-    const flush = () => {
-        if (list) out.push(`<${list.type}>${list.items.map((item) => `<li>${inlineMd(htmlEscape(item))}</li>`).join('')}</${list.type}>`);
-        list = null;
-    };
-    body.split('\n').forEach((line) => {
-        const ordered = line.match(/^\d+\.\s+(.*)/);
-        if (line.startsWith('- ') || ordered) {
-            const type = ordered ? 'ol' : 'ul';
-            if (!list || list.type !== type) { flush(); list = { type, items: [] }; }
-            list.items.push(ordered ? ordered[1] : line.slice(2));
-            return;
-        }
-        flush();
-        if (line.startsWith('### ')) out.push(`<h3>${htmlEscape(line.slice(4))}</h3>`);
-        else if (line.startsWith('## ')) out.push(`<h2>${htmlEscape(line.slice(3))}</h2>`);
-        else if (line.startsWith('# ')) return;
-        else if (line.trim()) out.push(`<p>${inlineMd(htmlEscape(line))}</p>`);
-    });
-    flush();
-    return out.map((html) => `        ${html}`).join('\n');
-}
-
-// Question/answer pairs from a "## Frequently Asked Questions" section: each "### question"
-// followed by its first paragraph. Only real visible FAQs, so FAQPage markup mirrors the page.
-function extractBlogFaqs(body) {
-    const lines = body.split('\n');
-    const start = lines.findIndex((line) => /^## Frequently Asked Questions/i.test(line));
-    if (start === -1) return [];
-    const faqs = [];
-    for (let i = start + 1; i < lines.length; i++) {
-        if (lines[i].startsWith('## ')) break;
-        if (!lines[i].startsWith('### ')) continue;
-        const answer = lines.slice(i + 1).find((line) => line.trim() && !line.startsWith('#'));
-        if (answer) faqs.push({ question: lines[i].slice(4), answer });
-    }
-    return faqs;
-}
-
 // regionContent.ts holds the approved per-region page copy but is TypeScript, so bundle it
 // with esbuild (already installed as Vite's bundler) instead of keeping a second copy here.
 async function loadRegionContent() {
@@ -403,15 +346,15 @@ function buildCrawlerFallback({ title, description, urlPath, indexablePaths, alt
             ...CRAWLER_LINK_SUFFIXES
                 .filter(({ suffix }) => indexablePaths.has(`/${region}${suffix}`) && `/${region}${suffix}` !== urlPath)
                 .map(({ suffix, label }) => ({ href: `/${region}${suffix}`, label: `${label} - ${regionName}` }))]
-        : [{ href: '/kuwait', label: 'BrandMyProfile Kuwait' }, { href: '/blog', label: 'Career guides' }];
+        : [{ href: '/kuwait', label: 'BrandMyProfile Kuwait' }, { href: '/guides', label: 'Career guides' }];
     // Targeted links that were missing from every crawler-readable page (site audit 2026-11-17:
     // the Kuwait industry pages and the LinkedIn headline guide had 0-1 internal links).
     const targeted = [];
-    if (urlPath.endsWith('/services/linkedin-makeover')) targeted.push({ href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }, { href: '/linkedin-workshop', label: '3-hour live LinkedIn workshop' });
-    if (region === 'qatar') targeted.push({ href: '/blog/qatar-cv-format-guide', label: 'Qatar CV format guide (2026)' });
-    if (region === 'saudi') targeted.push({ href: '/blog/saudi-cv-format-guide', label: 'Saudi CV format guide (2026)' });
-    if (urlPath === '/kuwait/pricing' || urlPath === '/kuwait') targeted.push({ href: '/blog/cv-writing-cost-kuwait', label: 'How much does CV writing cost in Kuwait? (2027)' });
-    if (region === 'kuwait') targeted.push({ href: '/blog/kuwait-cv-format-guide', label: 'Kuwait CV format guide' }, { href: '/resources/kuwait-cv-template', label: 'Free Kuwait CV template (Word & PDF)' });
+    if (urlPath.endsWith('/services/linkedin-makeover')) targeted.push({ href: '/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }, { href: '/linkedin-workshop', label: '3-hour live LinkedIn workshop' });
+    if (region === 'qatar') targeted.push({ href: '/qatar-cv-format-guide', label: 'Qatar CV format guide (2026)' });
+    if (region === 'saudi') targeted.push({ href: '/saudi-cv-format-guide', label: 'Saudi CV format guide (2026)' });
+    if (urlPath === '/kuwait/pricing' || urlPath === '/kuwait') targeted.push({ href: '/cv-writing-cost-kuwait', label: 'How much does CV writing cost in Kuwait? (2027)' });
+    if (region === 'kuwait') targeted.push({ href: '/kuwait-cv-format-guide', label: 'Kuwait CV format guide' }, { href: '/resources/kuwait-cv-template', label: 'Free Kuwait CV template (Word & PDF)' });
     if (urlPath === '/kuwait/services/cv-writing') {
         ['oil-gas', 'engineering', 'construction', 'finance'].forEach((industry) => {
             if (indexablePaths.has(`/kuwait/cv-writing/${industry}`)) targeted.push({ href: `/kuwait/cv-writing/${industry}`, label: `${industry === 'oil-gas' ? 'Oil & gas' : industry[0].toUpperCase() + industry.slice(1)} CV writing - Kuwait` });
@@ -444,8 +387,13 @@ function buildCrawlerFallback({ title, description, urlPath, indexablePaths, alt
     ].filter(Boolean).join('\n');
 }
 
+// Title and description of every page written, by path: app-pages.json carries them so
+// tools/build-blog.ts can list each page by name in llms.txt.
+const PAGE_META = new Map();
+
 function generatePage(urlPath, title, description, image, options = {}) {
     const { noindex = false, alternates = [], crawlerHtml = null, jsonLd = null, outputFile = null } = options;
+    PAGE_META.set(urlPath, { title, description });
     const templatePath = path.join(DIST_DIR, 'index.html');
     if (!fs.existsSync(templatePath)) {
         console.error('Error: dist/index.html not found. Run build first.');
@@ -544,30 +492,6 @@ function generatePage(urlPath, title, description, image, options = {}) {
     }
 }
 
-// Escapes a string for safe inclusion inside XML text/attribute content.
-function xmlEscape(value) {
-    if (!value) return '';
-    return String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&apos;');
-}
-
-function buildSitemapXml(entries) {
-    const body = entries.map(({ loc, lastmod, changefreq, priority }) => {
-        let xml = `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n`;
-        if (lastmod) xml += `    <lastmod>${xmlEscape(lastmod)}</lastmod>\n`;
-        if (changefreq) xml += `    <changefreq>${xmlEscape(changefreq)}</changefreq>\n`;
-        if (priority) xml += `    <priority>${xmlEscape(priority)}</priority>\n`;
-        xml += '  </url>';
-        return xml;
-    }).join('\n');
-
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
-}
-
 async function main() {
     console.log('Starting Static Page Generation...');
 
@@ -588,8 +512,7 @@ async function main() {
 
     // Load Data
     const jobsData = loadJSON(JOBS_PATH);
-    const blogsData = loadJSON(BLOGS_PATH);
-    const blogHubsData = loadJSON(BLOG_HUBS_PATH);
+    const guidesData = loadJSON(GUIDES_PATH);
     const servicesData = loadJSON(SERVICES_PATH);
     const regionSeo = loadJSON(REGION_SEO_PATH);
     const pageSeo = loadJSON(PAGE_SEO_PATH);
@@ -650,9 +573,6 @@ async function main() {
             });
         });
     });
-
-    // Blog index (real, unprefixed route)
-    addSitemapEntry({ loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.9' });
 
     // The 8 approved industry CV pages (Unit 4A) - exhaustive explicit list, not a
     // region x industry cross-product.
@@ -769,7 +689,7 @@ async function main() {
         });
     };
 
-    const blogHubLinks = (blogHubsData || []).map((hub) => ({ href: `/blog/${hub.slug}`, label: hub.title }));
+    const blogHubLinks = (guidesData?.groups || []).map((group) => ({ href: `/guides#${group.slug}`, label: group.title }));
 
     // Region homes carry the same FAQ list as the live homepage (src/hooks/useHomeFaqs.ts):
     // brand answer, live-price answer, then the shared FAQs with the region's market FAQ second.
@@ -812,15 +732,6 @@ async function main() {
         urls.push(urlPath);
         generatePage(urlPath, `Free CV Review for ${name} Jobs | BrandMyProfile`, `Send your CV for a free review of structure, ATS readability and positioning for jobs in ${place}.`, null, { noindex: true });
     });
-
-    // Blog index (global route). Copy matches src/pages/Blog.tsx's <SEO>.
-    {
-        const title = 'Career Insights for Kuwait, GCC & International Job Seekers | BrandMyProfile';
-        const description = 'Practical advice on CV writing, LinkedIn, interviews, salary negotiation and career moves for professionals across Kuwait, the GCC and India.';
-        urls.push('/blog');
-        const recentPosts = (blogsData || []).slice(0, 10).map((blog) => ({ href: `/blog/${blog.slug}`, label: blog.title }));
-        generateIndexablePage('/blog', title, description, null, [...blogHubLinks, ...recentPosts]);
-    }
 
     // Generate Job Detail Pages.
     // The legacy /jobs/:region/:id redirect-stub route (src/App.tsx JobRedirect) still
@@ -901,7 +812,7 @@ async function main() {
             'LinkedIn Workshop: 3 Hours Live on Zoom',
             'A 3-hour live LinkedIn workshop on Zoom: fix your headline, About and keywords so recruiters find you. 10 KWD, or 15 KWD with your profile written for you.',
             null,
-            [{ href: '/kuwait/services/linkedin-makeover', label: 'LinkedIn profile writing in Kuwait' }, { href: '/blog/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }],
+            [{ href: '/kuwait/services/linkedin-makeover', label: 'LinkedIn profile writing in Kuwait' }, { href: '/linkedin-headline-gulf-jobs', label: 'LinkedIn headline guide for Gulf jobs' }],
             {
                 bodyHtml: [
                     '<p>A 3-hour live workshop on Zoom where you fix your LinkedIn profile with us, step by step. Add 5 KWD and we write your headline and About section for you.</p>',
@@ -939,52 +850,6 @@ async function main() {
         });
     }
 
-    // Generate the 5 approved content hubs (Unit 6) - a fixed, explicit list, never a
-    // pattern applied to arbitrary /blog/:slug values.
-    if (blogHubsData) {
-        blogHubsData.forEach(hub => {
-            const url = `/blog/${hub.slug}`;
-            urls.push(url);
-            generateIndexablePage(url, hub.title, hub.metaDescription, null, blogHubLinks);
-            addSitemapEntry({ loc: `${SITE_URL}${url}`, changefreq: 'weekly', priority: '0.85' });
-        });
-    }
-
-    // Generate Blog Pages
-    if (blogsData) {
-        blogsData.forEach(blog => {
-            const url = `/blog/${blog.slug}`;
-            urls.push(url);
-
-            // Fall back to the sitewide default OG image rather than linking a broken
-            // image when a post's coverImage file doesn't actually exist under public/.
-            const coverImagePath = blog.coverImage ? path.join(PUBLIC_DIR, blog.coverImage) : null;
-            const hasCoverImage = coverImagePath ? fs.existsSync(coverImagePath) : false;
-            if (blog.coverImage && !hasCoverImage) {
-                console.warn(`Warning: blog cover image not found, using default OG image instead: ${blog.coverImage}`);
-            }
-
-            const content = loadJSON(path.join(__dirname, `../src/lib/data/blogs/content/${blog.slug}.json`));
-            const relatedLinks = (content?.relatedLinks || []).map((link) => ({ href: link.path, label: link.label }));
-            generateIndexablePage(
-                url,
-                blog.title,
-                blog.excerpt,
-                hasCoverImage ? `${SITE_URL}${blog.coverImage}` : null,
-                [...relatedLinks, ...blogHubLinks],
-                { bodyHtml: content?.body ? blogBodyToHtml(content.body) : '', faqs: content?.body ? extractBlogFaqs(content.body) : [] }
-            );
-
-            // blog.date is real, author-supplied publish-date data - a trustworthy lastmod.
-            addSitemapEntry({
-                loc: `${SITE_URL}${url}`,
-                lastmod: blog.date || undefined,
-                changefreq: 'monthly',
-                priority: '0.8',
-            });
-        });
-    }
-
     // 404.html: Vercel serves it with a real 404 status for any path that has no static
     // file, redirect or rewrite (see vercel.json). The SPA still boots and renders NotFound.
     generatePage('/404', 'Page Not Found | BrandMyProfile', 'The page you were looking for does not exist.', null, {
@@ -1009,61 +874,21 @@ async function main() {
         ];
         generatePage('/', title, description, null, {
             outputFile: 'index.html',
-            crawlerHtml: buildCrawlerFallback({ title, description, urlPath: '/', indexablePaths, alternates: [], extraLinks: [...regionLinks, { href: '/blog', label: 'Career guides' }], sections }),
+            crawlerHtml: buildCrawlerFallback({ title, description, urlPath: '/', indexablePaths, alternates: [], extraLinks: [...regionLinks, { href: '/guides', label: 'Career guides' }], sections }),
             jsonLd: buildJsonLd('/', title, description, brandFaq ? [brandFaq] : []),
         });
     }
 
-    // llms.txt = the hand-written public/llms.txt plus sections generated from live data, so
-    // prices and guide links can never drift from what the site shows.
-    {
-        const base = fs.existsSync(path.join(PUBLIC_DIR, 'llms.txt')) ? fs.readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8').trimEnd() : '# BrandMyProfile';
-        const tierNames = { basic: 'Essential', pro: 'Professional', elite: 'Executive' };
-        const priceLines = REGION_CODES.map((region) => {
-            const cv = loadJSON(path.join(__dirname, `../src/lib/data/${region}/pricing.json`))?.['cv-writing'];
-            if (!cv) return null;
-            const fmt = (t) => (t.currency === 'INR' ? `INR ${t.price.toLocaleString('en-US')}` : `${t.price} ${t.currency}`);
-            const tiers = Object.entries(tierNames).filter(([key]) => cv[key]).map(([key, name]) => `${name} ${fmt(cv[key])}`).join(', ');
-            return `- ${REGION_NAMES[region]}: ${tiers} (${SITE_URL}/${region}/pricing)`;
-        }).filter(Boolean);
-        const guideLines = (blogsData || []).map((blog) => `- [${blog.title}](${SITE_URL}/blog/${blog.slug}): ${blog.excerpt}`);
-        const llms = `${base}
-
-## CV writing package prices (generated from the live pricing data)
-
-${priceLines.join('\n')}
-- Bahrain and Oman: pricing confirmed after a free CV review (${SITE_URL}/bahrain/contact, ${SITE_URL}/oman/contact)
-
-## Guides (full list)
-
-${guideLines.join('\n')}
-`;
-        fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llms);
-        console.log(`Generated llms.txt (${priceLines.length} price regions, ${guideLines.length} guides)`);
-    }
-
-    // Generate Sitemap
-    const sitemap = buildSitemapXml(sitemapEntries);
-    try {
-        fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap);
-        console.log(`Generated sitemap.xml (${sitemapEntries.length} URLs)`);
-    } catch (e) {
-        console.error('Failed to write sitemap.xml', e);
-    }
-
-    // Generate Robots.txt (Optional but good)
-    const robots = `User-agent: *
-Allow: /
-Disallow: /admin/
-
-Sitemap: ${SITE_URL}/sitemap.xml
-`;
-    try {
-        fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robots);
-        console.log('Generated robots.txt');
-    } catch (e) {
-        console.error('Failed to write robots.txt', e);
-    }
+    // sitemap.xml, robots.txt and llms.txt are written by tools/build-blog.ts, which runs next
+    // in `npm run build`: it lists these app pages first, then /guides and every guide.
+    const appPages = sitemapEntries.map((entry) => {
+        const urlPath = new URL(entry.loc).pathname.replace(/(.)\/$/, '$1');
+        const meta = PAGE_META.get(urlPath);
+        if (!meta) throw new Error(`app-pages.json: no page was generated for sitemap URL ${entry.loc}`);
+        return { ...entry, ...meta };
+    });
+    fs.writeFileSync(path.join(DIST_DIR, 'app-pages.json'), JSON.stringify(appPages, null, 2));
+    console.log(`Wrote app-pages.json (${sitemapEntries.length} URLs) for tools/build-blog.ts`);
 
     console.log('Static Page Generation Complete.');
 }

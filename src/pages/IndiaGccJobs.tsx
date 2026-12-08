@@ -428,7 +428,7 @@ export default function IndiaGccJobs() {
                 preparation?
               </p>
               <a
-                href="/blog/india-gcc"
+                href="/guides#india-gcc"
                 className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Explore the India to GCC Careers Guide Hub
